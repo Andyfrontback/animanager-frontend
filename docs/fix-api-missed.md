@@ -21,8 +21,8 @@
 
 ## Fase 1 — Cliente HTTP con fetch (requisito de la rúbrica)
 
-- [ ] Crear `src/lib/http/http.client.ts` (`httpGet` + `HttpError`)
-- [ ] Cambiar `VITE_API_URL` en `.env` a `https://kitsu.io/api/edge`
+- [x] Crear `src/lib/http/http.client.ts` (`httpGet` + `HttpError`)
+- [x] Cambiar `VITE_API_URL` en `.env` a `https://kitsu.io/api/edge`
 - [ ] Entender y poder explicar: `response.ok`, `AbortSignal.any`, por qué no hay `Content-Type`
 
 ## Fase 2 — ACL de Kitsu
