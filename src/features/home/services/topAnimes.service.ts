@@ -1,6 +1,7 @@
-import { api } from "@/lib/axios";
+import { httpGet } from "@/lib/http";
+import { toAnimeList, toPagination } from "@/lib/kitsu";
+import type { KitsuAnimeResponse } from "@/lib/kitsu/kitsu.types";
 import type { Anime, JikanResponse } from "@/models";
-import { clearRepeatedAnimes } from "@/utils/clearRepeatedAnimes.util";
 
 interface searchTopAnimesInput {
   limit: number;
@@ -11,17 +12,14 @@ const searchTopAnimes = async ({
   limit,
   signal,
 }: searchTopAnimesInput): Promise<JikanResponse<Anime[]>> => {
-  const url = `/top/anime?limit=${limit}&sfw`;
+  const url = "/anime";
+  const params = { sort: "-averageRating", "page[limit]": limit };
 
-  const response = await api.get<Anime[]>(url, { signal });
-
-  const animes = response.data;
-
-  const uniqueAnimes = clearRepeatedAnimes(animes);
+  const response = await httpGet<KitsuAnimeResponse>(url, { params, signal });
 
   return {
-    ...response,
-    data: uniqueAnimes,
+    data: toAnimeList(response),
+    pagination: toPagination(response, 1, limit), // El hero no requiere pagination
   };
 };
 

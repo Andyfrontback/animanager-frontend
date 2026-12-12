@@ -4,7 +4,7 @@ import type { Anime } from "@/models";
 import { motion } from "motion/react";
 import { useMemo, type ReactNode } from "react";
 
-const ANIMES_LIMIT_PC = 24;
+const ANIMES_LIMIT_PC = 18;
 const ANIMES_LIMIT_MOBILE = 12;
 const COLUMNS_COUNT_PC = 6;
 const COLUMNS_COUNT_MOBILE = 4;

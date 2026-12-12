@@ -28,21 +28,21 @@
 ## Fase 2 — ACL de Kitsu
 
 - [x] Tipos del DTO de Kitsu (recurso, relación, colección con `included`)
-- [ ] Mapper de entrada `toAnime(resource, included) → Anime`
-  - [ ] `id` (string) → decidir: `Number(id)` o cambiar tipos
-  - [ ] `posterImage` → `images.webp.*`
-  - [ ] `canonicalTitle` / `titles.en` → `title` / `title_english`
-  - [ ] `startDate` → año
-  - [ ] `averageRating` (string 0-100 | null) → `score` (number 0-10 | null)
-  - [ ] `episodeCount`, `episodeLength` (null-safe)
-  - [ ] `status === "current"` → `airing`
-  - [ ] `categories` desde `included` → `genres`
-- [ ] Mapper de paginación: `offset` + `meta.count` → `current_page` / `last_visible_page`
+- [x] Mapper de entrada `toAnime(resource, included) → Anime`
+  - [x] `id` (string) → decidir: `Number(id)` o cambiar tipos
+  - [x] `posterImage` → `images.webp.*`
+  - [x] `canonicalTitle` / `titles.en` → `title` / `title_english`
+  - [x] `startDate` → año
+  - [x] `averageRating` (string 0-100 | null) → `score` (number 0-10 | null)
+  - [x] `episodeCount`, `episodeLength` (null-safe)
+  - [x] `status === "current"` → `airing`
+  - [x] `categories` desde `included` → `genres`
+- [x] Mapper de paginación: `offset` + `meta.count` → `current_page` / `last_visible_page`
 - [ ] Renombrar `JikanResponse` → tipo neutral (ej. `Paginated<T>`)
 
 ## Fase 3 — Hero (primera integración, la más simple)
 
-- [ ] `topAnimes.service.ts` usando `httpGet` + `toAnime`
+- [x] `topAnimes.service.ts` usando `httpGet` + `toAnime`
 - [ ] Verificar en el navegador: imágenes y títulos en el Hero
 
 ## Fase 4 — Listado + paginación (núcleo de la rúbrica)
