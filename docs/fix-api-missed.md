@@ -23,11 +23,11 @@
 
 - [x] Crear `src/lib/http/http.client.ts` (`httpGet` + `HttpError`)
 - [x] Cambiar `VITE_API_URL` en `.env` a `https://kitsu.io/api/edge`
-- [ ] Entender y poder explicar: `response.ok`, `AbortSignal.any`, por qué no hay `Content-Type`
+- [x] Entender y poder explicar: `response.ok`, `AbortSignal.any`, por qué no hay `Content-Type`
 
 ## Fase 2 — ACL de Kitsu
 
-- [ ] Tipos del DTO de Kitsu (recurso, relación, colección con `included`)
+- [x] Tipos del DTO de Kitsu (recurso, relación, colección con `included`)
 - [ ] Mapper de entrada `toAnime(resource, included) → Anime`
   - [ ] `id` (string) → decidir: `Number(id)` o cambiar tipos
   - [ ] `posterImage` → `images.webp.*`
@@ -58,11 +58,10 @@
 
 ## Fase 5 — Formulario de búsqueda
 
-- [ ] Schema Zod: quitar `start_date`/`end_date`, agregar `year_from`, `year_to`, `seasons`
+- [ ] Schema Zod: quitar `start_date`/`end_date`, agregar `seasonYear`, `seasons`
   - [ ] `seasons` como string con comas en la URL → array con `.transform()`
-  - [ ] Validación cruzada: `year_to >= year_from`
 - [ ] `DEFAULT_VALUES` completos (eliminar el `as SearchPanelInput`)
-- [ ] UI: `ToggleGroup type="multiple"` para temporadas
+- [ ] UI: `ToggleGroup type="multiple"` para temporadas y seasonYear
 - [ ] UI: dos `Select` (o `Slider` de rango) para años
 - [ ] Mapear a `filter[season]` / `filter[seasonYear]=desde..hasta`
 
@@ -71,7 +70,7 @@
 - [ ] Cambiar el `name` de los stores en `persist` (resetear datos viejos de Jikan)
 - [ ] Probar flujo: marcar vistos → dashboard → tierlist
 - [ ] `statsEngine`: duración con `episodeLength × episodeCount` (eliminar el parser de strings)
-- [ ] Estudios: Kitsu casi no los trae → ocultar gráfica o mostrar aviso
+- [ ] Estudios: Kitsu casi no los trae → ocultar gráfica
 - [ ] `tierlist.store`: confirmar que el tipo del id coincide con lo que decidiste en Fase 2
 
 ## Fase 7 — Limpieza
