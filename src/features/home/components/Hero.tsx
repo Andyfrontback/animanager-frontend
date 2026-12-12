@@ -103,7 +103,7 @@ export const Hero = ({ children }: HeroInput) => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl space-y-6"
+          className="max-w-2xl "
         >
           {children}
         </motion.div>

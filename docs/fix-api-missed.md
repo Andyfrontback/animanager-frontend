@@ -14,7 +14,8 @@
 - [x] Anotar qué campos llegan `null` con frecuencia
 
 ### Conclusiones:
-- episodeCount (número) * episodeLength (cantidd de minutos) para obtener la duración total en minutos (para el dashboard), en ocaciones totalLength llega null teniendo esos dos campos disponibles, aunque cabe destacar que simplemente sería un aproximado, ya que ese producto no es del todo correcto, sé que el primer cap de frieren dura casi 1 hora y ps el episodeLength de la api es de 24, aunque bueno, yo creo que lo mejor es confiar siempre en totalLength y solo si es null, tomar este producto
+
+- episodeCount (número) \* episodeLength (cantidd de minutos) para obtener la duración total en minutos (para el dashboard), en ocaciones totalLength llega null teniendo esos dos campos disponibles, aunque cabe destacar que simplemente sería un aproximado, ya que ese producto no es del todo correcto, sé que el primer cap de frieren dura casi 1 hora y ps el episodeLength de la api es de 24, aunque bueno, yo creo que lo mejor es confiar siempre en totalLength y solo si es null, tomar este producto
 - Las categories funcionan igual que los genres, de hecho son más útiles pq son más detalladas hay dizque una categoría elf para animes con elves jajajajaja. Genres en esta API no sirve en varios animes
 - Puedo aprovechar la response.links que tiene literalmente los meros links para el next, first y last, lástima que el prev si toca armarlo
 - La verdad es que lo del studio está muy duro de conseguir, no entiendo la documentación, la única forma que estaba probando no funciona, el propio anime lo único que va medio relacionado y retorna información es el includes.productions, pero igual eso retorna solo números y me trae es un role:producer, creo que existe el role:studio, pero no he sido capaz de encontrarlo
@@ -38,12 +39,11 @@
   - [x] `status === "current"` → `airing`
   - [x] `categories` desde `included` → `genres`
 - [x] Mapper de paginación: `offset` + `meta.count` → `current_page` / `last_visible_page`
-- [ ] Renombrar `JikanResponse` → tipo neutral (ej. `Paginated<T>`)
 
 ## Fase 3 — Hero (primera integración, la más simple)
 
 - [x] `topAnimes.service.ts` usando `httpGet` + `toAnime`
-- [ ] Verificar en el navegador: imágenes y títulos en el Hero
+- [x] Verificar en el navegador: imágenes y títulos en el Hero
 
 ## Fase 4 — Listado + paginación (núcleo de la rúbrica)
 

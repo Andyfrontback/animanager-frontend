@@ -12,7 +12,7 @@ export const BentoGrid = ({ id, children, className }: BentoGridProps) => {
   return (
     <section
       id={id}
-      className="container mx-auto px-10 py-24 scroll-mt-20 overflow-x-clip"
+      className="container mx-auto px-10 py-24 scroll-mt-19 overflow-x-clip"
     >
       <header className="flex flex-col items-center text-center mb-16">
         <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter mb-4">
