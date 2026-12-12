@@ -6,9 +6,9 @@ export interface JikanResponse<T> {
     has_next_page: boolean;
     current_page: number;
     items: {
-      count: number;
-      total: number;
-      per_page: number;
+      count: number; // Animes en la página
+      total: number; // Animes en total
+      per_page: number; // Animes por página
     };
   };
 }

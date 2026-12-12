@@ -15,7 +15,7 @@ export interface Anime {
   };
   title: string;
   title_english: string;
-  score: number;
+  score: number | null;
   type: string;
   episodes: number | null; // Añadido para la lógica de duración
   airing: boolean;

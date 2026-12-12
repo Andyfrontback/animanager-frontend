@@ -36,5 +36,10 @@ export interface KitsuAnimeResponse {
   data: KitsuAnimeResource[];
   included?: KitsuCategoryResource[]; // solo categorías, porque solo pedimos include=categories
   meta: { count: number };
-  links: { first?: string; next?: string; last?: string };
+  links: {
+    first?: string;
+    next?: string;
+    prev?: string; // solo cuando es la última página
+    last?: string;
+  };
 }
