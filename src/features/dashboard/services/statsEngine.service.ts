@@ -9,39 +9,6 @@ export interface AnimeStats {
 }
 
 /**
- * Convierte strings de Jikan como "24 min per ep", "1 hr 39 min" o "47 min" a minutos totales.
- */
-export const parseDurationToMinutes = (
-  durationStr: string,
-  episodes: number | null,
-): number => {
-  if (!durationStr || durationStr === "Unknown") return 0;
-
-  let minutes = 0;
-
-  // Extraer horas (ej: "1 hr", "2 hrs")
-  const hoursMatch = durationStr.match(/(\d+)\s*(hr|hour|h)/i);
-  if (hoursMatch) {
-    minutes += parseInt(hoursMatch[1], 10) * 60;
-  }
-
-  // Extraer minutos (ej: "39 min", "24 min")
-  const minutesMatch = durationStr.match(/(\d+)\s*(min|m)/i);
-  if (minutesMatch) {
-    minutes += parseInt(minutesMatch[1], 10);
-  }
-
-  // Multiplicar si es formato serializado ("per ep")
-  if (durationStr.toLowerCase().includes("per ep")) {
-    // Si la serie está en emisión, episodes puede ser null. Asumimos al menos 1 episodio visto.
-    const epCount = episodes && episodes > 0 ? episodes : 1;
-    minutes = minutes * epCount;
-  }
-
-  return minutes;
-};
-
-/**
  * One-Pass Reducer: O(n)
  * Procesa toda la lista en un solo bucle para extraer todas las métricas.
  */
@@ -66,7 +33,7 @@ export const calculateAnimeStats = (animeList: Anime[]): AnimeStats => {
 
   const rawStats = animeList.reduce((acc, anime) => {
     // 1. Calcular Minutos Totales
-    acc.totalMinutes += parseDurationToMinutes(anime.duration, anime.episodes);
+    acc.totalMinutes += anime.duration_minutes;
 
     // 2. Frecuencia de Géneros
     if (anime.genres) {

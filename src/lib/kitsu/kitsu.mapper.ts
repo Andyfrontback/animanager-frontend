@@ -23,18 +23,23 @@ const toScore = (averageRating: string | null): number | null => {
   return Number((rating / 10).toFixed(2));
 };
 
-// Genera el string que ya entiende parseDurationToMinutes (statsEngine),
-// para no tocar el dashboard. Deuda técnica asumida a propósito.
-const toDuration = (
+const toDurationMinutes = (
   totalLength: number | null,
   episodeLength: number | null,
-): string => {
+  episodeCount: number | null,
+): number => {
   // totalLength llega null o 0 en ~la mitad de los casos: solo sirve si es > 0
-  if (totalLength !== null && totalLength > 0) return `${totalLength} min`;
-  if (episodeLength !== null && episodeLength > 0) {
-    return `${episodeLength} min per ep`; // el parser lo multiplica por los episodios
+  if (totalLength !== null && totalLength > 0) return totalLength;
+  if (
+    episodeLength !== null &&
+    episodeLength > 0 &&
+    episodeCount !== null &&
+    episodeCount > 0
+  ) {
+    return episodeCount * episodeLength;
   }
-  return "Unknown";
+  return 0; // Minutos totales. 0 = desconocido: sin totalLength ni conteo de episodios
+  // (p. ej. en emisión) no se estima, para no inventar datos.
 };
 
 export const toAnime = (
@@ -70,7 +75,11 @@ export const toAnime = (
     aired: {
       prop: { from: { year: attributes.startDate?.slice(0, 4) ?? "" } },
     },
-    duration: toDuration(attributes.totalLength, attributes.episodeLength),
+    duration_minutes: toDurationMinutes(
+      attributes.totalLength,
+      attributes.episodeLength,
+      attributes.episodeCount,
+    ),
     genres,
     studios: [], // Kitsu casi no trae estudios (limitación conocida)
   };

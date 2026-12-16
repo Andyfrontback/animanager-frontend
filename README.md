@@ -112,7 +112,7 @@ AniManager nació consumiendo [Jikan](https://jikan.moe/). Cuando Jikan fue desc
 
 - **Estudios:** Kitsu casi nunca los expone, por lo que no se muestran en el dashboard.
 - **Orden por título:** ordenar por `canonicalTitle` hace fallar a la API; se usa el `slug` como aproximación.
-- **Duración:** cuando Kitsu no trae la duración total, se estima con `duración por episodio × episodios`.
+- **Duración:** cuando Kitsu no trae la duración total, se estima con `duración por episodio × episodios`. Los animes en emisión, sin conteo de episodios, no suman al tiempo total.
 - **Filtros de fecha:** Kitsu no filtra por fecha exacta, así que el rango de fechas del formulario se traduce a un rango de años.
 
 ---

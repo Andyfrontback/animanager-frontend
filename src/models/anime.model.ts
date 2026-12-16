@@ -26,7 +26,7 @@ export interface Anime {
       };
     };
   };
-  duration: string;
+  duration_minutes: number;
   genres: {
     name: string;
   }[];
