@@ -106,7 +106,7 @@ export const AnimeListPage = () => {
               Browse <span className="text-primary">Anime</span>
             </h1>
             <p className="text-muted-foreground text-sm">
-              Explore the Jikan API database
+              Explore the Kitsu anime database
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export const AnimeListPage = () => {
               >
                 <p className="font-bold">⚠️ Connection Error</p>
                 <p className="text-sm">
-                  We couldn't connect to the Jikan API. Please try refreshing
+                  We couldn't connect to the Kitsu API. Please try refreshing
                   the page.
                 </p>
               </div>

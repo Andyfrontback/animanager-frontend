@@ -71,11 +71,11 @@
 
 ## Fase 7 — Limpieza
 
-- [ ] Desinstalar `axios`; borrar `src/lib/axios/`
-- [ ] Borrar `src/hooks/useApi.ts` (confirmar antes con grep que nadie lo usa)
-- [ ] Borrar `ApiError`/`UseApiCall`/etc. de `api.model.ts` si quedaron huérfanos
-- [ ] `bun run lint` y `bun run build` limpios
-- [ ] Deploy en Cloudflare y prueba en producción
+- [x] Desinstalar `axios`; borrar `src/lib/axios/`
+- [x] Borrar `src/hooks/useApi.ts` (confirmar antes con grep que nadie lo usa)
+- [x] Borrar `ApiError`/`UseApiCall`/etc. de `api.model.ts` si quedaron huérfanos
+- [x] `bun run lint` y `bun run build` limpios
+- [x] Deploy en Cloudflare y prueba en producción
 
 ## Fase 8 — README
 
