@@ -1,110 +1,144 @@
-# 🏯 AniManager
+# AniManager
 
-**AniManager** es una plataforma integral para entusiastas del anime que permite buscar, gestionar listas de seguimiento, visualizar estadísticas personalizadas y crear tierlists interactivas. Construida con un enfoque en **User Experience (UX)** y una arquitectura escalable basada en módulos.
+Aplicación web para descubrir anime, llevar el registro de lo que has visto, analizar tus hábitos con un dashboard de estadísticas y armar tierlists con drag & drop.
 
-## 🚀 Características Principales
+**[Ver demo en producción →](https://animanager.edinsonandresarizamendoza.workers.dev/)**
 
-### 🏠 Home & Discovery
-
-- **Hero Section Dinámica:** Interfaz inmersiva con fondos rotados y desplazados mediante overlays de degradado.
-- **Bento Grid:** Exposición de funcionalidades principales mediante _Tilt Cards_ con efectos de perspectiva 3D y animaciones de entrada fluidas (Motion).
-
-![Home Hero Section](public/image.png)
-
-### 🔍 Anime Explorer
-
-- **Filtrado Avanzado:** Sistema de búsqueda basado en **React Hook Form (RHF)** con persistencia de estado en **Zustand**. Si el usuario navega fuera y regresa, recupera su última búsqueda.
-- **Búsqueda Inteligente:** Integración con **TanStack Query** para fetching asíncrono, manejo de caché y query params sincronizados con la URL.
-- **UI Adaptativa:** Los filtros se presentan en un `Modal` para escritorio y un `Drawer` para dispositivos móviles.
-  ![Browse Anime Module](public/image-1.png)
-
-### 📊 Dashboard de Métricas
-
-- **Estadísticas en Tiempo Real:** Visualización de tiempo total de visionado, géneros predominantes, puntuación media y estudios favoritos.
-- **Gráficas Interactivas:** Top 10 de géneros y estudios utilizando **Recharts**.
-- **Data Table Pro:** Tabla responsive completa con capacidades de ordenamiento, filtrado por múltiples atributos y acciones de borrado.
-  ![User Dashboard Module](public/image-2.png)
-
-### 🏆 Tierlist Interactiva
-
-- **Drag & Drop:** Sistema de ranking (S, A, B, C, D) implementado con **@dnd-kit**.
-- **Sincronización:** Los animes de tu _Watched List_ están disponibles inmediatamente para ser rankeados.
-  ![Anime Tierlist Maker Module](public/image-3.png)
-
-### 📱 Layout & UX
-
-- **Sidebar & Header:** Navegación fluida con Breadcrumbs funcionales.
-- **Watched List Sheet:** Acceso rápido lateral a la lista de seguimiento con una tabla optimizada: \* _Mobile:_ Vista simplificada con Tabs para cambiar entre campos. \* _Desktop:_ Vista tabular completa.
-  ![Sidebar and Sheet](public/image-4.png)
+![Home](public/image.png)
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Funcionalidades
 
-| Categoría          | Tecnologías                                                  |
-| :----------------- | :----------------------------------------------------------- |
-| **Core**           | React 19, Vite, TypeScript, Bun                              |
-| **Estado & Data**  | Zustand, TanStack Query v5, Axios                            |
-| **Styling**        | Tailwind CSS v4, Motion (Framer), Shadcn/UI                  |
-| **Formularios**    | React Hook Form, Zod (Validación)                            |
-| **Routing**        | React Router 7                                               |
-| **Componentes UI** | Radix UI, Lucide React, Recharts                             |
-| **API**            | [Jikan API](https://jikan.moe/) (Unofficial MyAnimeList API) |
+### Home
+
+- **Hero dinámico** con los animes mejor valorados, imágenes de fondo con overlays de degradado.
+- **Bento grid** con _tilt cards_ (perspectiva 3D) y animaciones de entrada con Motion.
+
+### Explorador de anime
+
+- **Búsqueda y filtros** por texto, año de estreno y criterio de orden (puntuación, título, fecha de inicio o de fin).
+- **Estado en la URL:** los filtros y la página viven en los query params, así que una búsqueda se puede compartir, recargar o navegar con el historial del navegador.
+- **Persistencia de la última búsqueda:** al salir y volver a la sección, se recupera lo que estabas viendo.
+- **Paginación** del lado del servidor y caché de resultados con TanStack Query.
+
+![Explorador de anime](public/image-1.png)
+
+### Dashboard
+
+- **Métricas de tu lista:** tiempo total de visionado, géneros predominantes y puntuación media.
+- **Gráficas interactivas** del top de géneros con Recharts.
+- **Tabla de datos** con ordenamiento, filtrado por múltiples columnas y borrado de registros.
+
+![Dashboard](public/image-2.png)
+
+### Tierlist
+
+- **Ranking S / A / B / C / D** con drag & drop (@dnd-kit).
+- Los animes que marcas como vistos quedan disponibles al instante para clasificarlos.
+
+![Tierlist](public/image-3.png)
+
+### Diseño responsive
+
+La interfaz no solo se reacomoda: cambia la forma de presentar la información según el dispositivo.
+
+- **Tablas adaptativas:** en escritorio se muestra la tabla completa; en móvil, una vista simplificada con pestañas para alternar entre columnas.
+- **Filtros:** se abren en un modal en escritorio y en un drawer inferior en móvil.
+- **Navegación:** sidebar colapsable, breadcrumbs y un panel lateral (sheet) con acceso rápido a tu lista de vistos.
+
+![Sidebar y panel lateral](public/image-4.png)
 
 ---
 
-## 🏗️ Arquitectura del Proyecto
+## Stack
 
-El proyecto sigue una estructura **Feature-Based**, lo que facilita el mantenimiento y la escalabilidad:
+| Categoría      | Tecnologías                                                |
+| :------------- | :--------------------------------------------------------- |
+| **Core**       | React 19, TypeScript, Vite, Bun                            |
+| **Estado**     | TanStack Query v5 (estado del servidor), Zustand (cliente) |
+| **Datos**      | `fetch` nativo + [Kitsu API](https://kitsu.docs.apiary.io/) |
+| **Formularios**| React Hook Form + Zod                                      |
+| **Routing**    | React Router 7                                             |
+| **UI**         | Tailwind CSS v4, shadcn/ui, Radix UI, Lucide, Motion       |
+| **Gráficas**   | Recharts, TanStack Table                                   |
+| **Deploy**     | Cloudflare Workers                                         |
+
+---
+
+## Arquitectura
+
+El proyecto está organizado por **features**: cada módulo agrupa sus componentes, hooks, servicios y tipos.
 
 ```text
 src/
-├── components/     # Componentes UI globales (Shadcn) y contextos
-├── features/       # Módulos encapsulados (anime, dashboard, home, tierlist)
-│   ├── components/ # Componentes específicos de la funcionalidad
-│   ├── hooks/      # Hooks de lógica.
-│   ├── services/   # Adaptadores de API y lógica de procesamiento
-│   └── types/      # Definiciones de TypeScript locales
-├── hooks/          # Hooks globales (useApi, use-mobile)
-├── layouts/        # Estructuras de página (AppLayout)
-├── stores/         # Estados globales con Zustand (watched, tierlist)
-└── lib/            # Configuraciones de Axios y utilidades
+├── components/   # UI compartida (shadcn/ui) y contextos
+├── features/     # anime, dashboard, home, tierlist
+│   └── <feature>/
+│       ├── components/
+│       ├── hooks/      # queries de TanStack Query
+│       ├── services/   # llamadas a la API
+│       └── types/
+├── lib/
+│   ├── http/     # cliente HTTP sobre fetch
+│   └── kitsu/    # capa anticorrupción: tipos y mappers de Kitsu
+├── stores/       # stores de Zustand persistidos (vistos, tierlist, búsqueda)
+├── layouts/
+├── pages/
+└── routes/
 ```
 
----
+### Flujo de una búsqueda
 
-## 🔧 Instalación y Configuración
+```text
+Formulario ──▶ URL (query params) ──▶ Zod valida ──▶ TanStack Query
+                                                         │
+                     Anime[] (modelo del dominio) ◀── servicio ◀── Kitsu API
+```
 
-Para ejecutar este proyecto localmente, asegúrate de tener [Bun](https://bun.sh/) instalado.
-
-1.  **Clonar el repositorio:**
-
-    ```bash
-    git clone https://github.com/tu-usuario/animanager.git
-    cd animanager
-    ```
-
-2.  **Instalar dependencias:**
-
-    ```bash
-    bun install
-    ```
-
-3.  **Ejecutar en modo desarrollo:**
-
-    ```bash
-    bun dev
-    ```
-
-4.  **Construir para producción:**
-    ```bash
-    bun run build
-    ```
+El formulario no dispara peticiones: solo escribe en la URL. El listado lee la URL, la valida con Zod y se la pasa a TanStack Query como parte de la `queryKey`, de modo que cada combinación de filtros tiene su propia entrada en caché.
 
 ---
 
-## 💡 Detalles Técnicos Relevantes
+## Migración de Jikan a Kitsu
 
-- **Optimización de Renderizado:** Se eliminó el uso de Web Workers para el borrado de la lista para evitar _flickering_ en la UI, optando por una actualización síncrona del estado en Zustand para una respuesta inmediata.
-- **Persistencia:** Uso de `persist` middleware en Zustand para mantener la configuración del usuario y su lista de anime en el `localStorage`.
-- **Responsive Design:** Implementación de tablas dinámicas que cambian su representación de datos según el _viewport_ del dispositivo.
+AniManager nació consumiendo [Jikan](https://jikan.moe/). Cuando Jikan fue descontinuada, la app se migró a **Kitsu** sin reescribir la UI.
+
+- **Capa anticorrupción (ACL):** en `src/lib/kitsu/` viven los tipos de Kitsu (formato JSON:API) y los mappers que traducen en los dos sentidos: los filtros del dominio a query params de Kitsu, y las respuestas de Kitsu al modelo `Anime` que ya usaba la aplicación. Componentes, hooks y stores no cambiaron.
+- **Cliente HTTP propio:** Axios se reemplazó por un `httpGet` sobre `fetch` con timeout, cancelación combinada (`AbortSignal.any`) para integrarse con TanStack Query, y errores tipados que distinguen fallos de red de respuestas 4xx/5xx.
+- **Deuda técnica asumida a propósito:** el modelo del dominio conserva la forma de Jikan. Rediseñarlo no aportaba valor inmediato; el ACL aísla esa decisión en un solo lugar.
+
+### Limitaciones conocidas
+
+- **Estudios:** Kitsu casi nunca los expone, por lo que no se muestran en el dashboard.
+- **Orden por título:** ordenar por `canonicalTitle` hace fallar a la API; se usa el `slug` como aproximación.
+- **Duración:** cuando Kitsu no trae la duración total, se estima con `duración por episodio × episodios`.
+- **Filtros de fecha:** Kitsu no filtra por fecha exacta, así que el rango de fechas del formulario se traduce a un rango de años.
+
+---
+
+## Instalación
+
+Requisitos: [Bun](https://bun.sh/).
+
+```bash
+git clone https://github.com/Andyfrontback/animanager-frontend.git
+cd animanager-frontend
+bun install
+bun dev
+```
+
+La URL base de la API se configura en `.env`:
+
+```env
+VITE_API_URL=https://kitsu.io/api/edge
+```
+
+### Scripts
+
+| Comando         | Descripción                              |
+| :-------------- | :--------------------------------------- |
+| `bun dev`       | Servidor de desarrollo                   |
+| `bun run build` | Type-check y build de producción         |
+| `bun run lint`  | ESLint                                   |
+| `bun run preview` | Sirve localmente el build de producción |

@@ -53,7 +53,7 @@
   - [x] Orden por título: decidir (`slug` o quitarlo; `canonicalTitle` da 500)
   - [x] `page`/`limit` → `page[offset]`/`page[limit]` (máx 20)
 - [x] `anime.service.ts` usando `httpGet` + ambos mappers
-- [] Verificar paginación: primera página, última página, saltos
+- [x] Verificar paginación: primera página, última página, saltos
 
 ## Fase 5 — Formulario de búsqueda
 
