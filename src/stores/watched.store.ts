@@ -47,6 +47,11 @@ export const useWatchedStore = create<WatchedState>()(
           ),
         })),
     }),
-    { name: "watched-storage" },
+    {
+      name: "watched-storage",
+      version: 1, // v1: migración de Jikan a Kitsu. Los animes guardados con forma de Jikan se descartan.
+      partialize: (state) => ({ watchedList: state.watchedList }),
+      migrate: () => ({ watchedList: [] }),
+    },
   ),
 );

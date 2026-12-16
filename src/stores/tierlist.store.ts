@@ -75,8 +75,9 @@ export const useTierListStore = create<TierListStore>()(
     }),
     {
       name: "tierlist-storage",
-      // Opcional: Puedes omitir acciones o filtrar qué se guarda,
-      // pero por ahora guardar todo el objeto `distribution` es perfecto.
+      version: 1, // v1: migración de Jikan a Kitsu. Los animes guardados con forma de Jikan se descartan.
+      partialize: (state) => ({ distribution: state.distribution }),
+      migrate: () => ({ distribution: initialDistribution }),
     },
   ),
 );
