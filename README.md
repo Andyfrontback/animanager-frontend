@@ -27,7 +27,7 @@ Aplicación web para descubrir anime, llevar el registro de lo que has visto, an
 ### Dashboard
 
 - **Métricas de tu lista:** tiempo total de visionado, géneros predominantes y puntuación media.
-- **Gráficas interactivas** del top de géneros con Recharts.
+- **Gráfica interactiva** del top 10 de géneros con Recharts.
 - **Tabla de datos** con ordenamiento, filtrado por múltiples columnas y borrado de registros.
 
 ![Dashboard](public/image-2.png)
@@ -110,7 +110,7 @@ AniManager nació consumiendo [Jikan](https://jikan.moe/). Cuando Jikan fue desc
 
 ### Limitaciones conocidas
 
-- **Estudios:** Kitsu casi nunca los expone, por lo que no se muestran en el dashboard.
+- **Estudios:** Kitsu casi nunca los expone, así que se eliminaron de la aplicación.
 - **Orden por título:** ordenar por `canonicalTitle` hace fallar a la API; se usa el `slug` como aproximación.
 - **Duración:** cuando Kitsu no trae la duración total, se estima con `duración por episodio × episodios`. Los animes en emisión, sin conteo de episodios, no suman al tiempo total.
 - **Filtros de fecha:** Kitsu no filtra por fecha exacta, así que el rango de fechas del formulario se traduce a un rango de años.

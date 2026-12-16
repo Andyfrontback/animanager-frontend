@@ -31,7 +31,7 @@ fecha exacta: en `fix/api-missed` las fechas ya se convierten a años dentro del
 
 - `filter[season]=summer,fall&filter[seasonYear]=2023..2024` funciona
 - `filter[seasonYear]=2026` solo trae animes de ese año
-- Pendiente: confirmar rangos abiertos (`2026..`, `..2024`)
+- Rangos abiertos funcionan: `2026..` trae 2026 en adelante
 - Ojo: `seasonYear` es el año de la *temporada*; un anime que estrena a finales de diciembre puede
   pertenecer a la temporada winter del año siguiente
 
@@ -40,13 +40,17 @@ fecha exacta: en `fix/api-missed` las fechas ya se convierten a años dentro del
 ## 2. Limitaciones conocidas de Kitsu (por si aparece una solución)
 
 - **Contenido +18**: ni con `genres_exclude=12` en Jikan se filtraba del todo. Se decidió no filtrarlo.
-- **Estudios**: `animeProductions` casi nunca trae datos → la gráfica de estudios del dashboard queda oculta.
+- **Estudios**: `animeProductions` casi nunca trae datos → se eliminaron de la app (card, gráfica y tabla).
 - **Orden por título**: `sort=canonicalTitle` da 500; se usa `slug` como aproximación.
 - **Duración**: `totalLength` llega null/0 en ~la mitad de los casos; se aproxima con
-  `episodeLength × episodeCount`.
+  `episodeLength × episodeCount`. Los animes en emisión (sin `episodeCount`) suman 0 minutos.
 
 ---
 
 ## 3. Otras ideas
 
 <!-- Anota aquí lo que se te ocurra mientras trabajas en otras cosas -->
+
+- **Gráfica del dashboard: nuevas vistas.** El toggle de `BarChartInteractive` quedó con una sola vista
+  (`"genres"`). Candidata: distribución por **Types** (TV, Movie, OVA…), dato que Kitsu sí trae.
+  Si no se agrega ninguna vista, considerar quitar el toggle.

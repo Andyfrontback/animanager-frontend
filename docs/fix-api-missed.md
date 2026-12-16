@@ -55,22 +55,19 @@
 - [x] `anime.service.ts` usando `httpGet` + ambos mappers
 - [x] Verificar paginación: primera página, última página, saltos
 
-## Fase 5 — Formulario de búsqueda
+## Fase 5 — Formulario de búsqueda (aplazada)
 
-- [ ] Schema Zod: quitar `start_date`/`end_date`, agregar `seasonYear`, `seasons`
-  - [ ] `seasons` como string con comas en la URL → array con `.transform()`
-- [ ] `DEFAULT_VALUES` completos (eliminar el `as SearchPanelInput`)
-- [ ] UI: `ToggleGroup type="multiple"` para temporadas y seasonYear
-- [ ] UI: dos `Select` (o `Slider` de rango) para años
-- [ ] Mapear a `filter[season]` / `filter[seasonYear]=desde..hasta`
+> Movida a `docs/ideas-a-implementar.md` (sección 1). Fuera del alcance de esta rama:
+> las fechas del formulario se traducen a años dentro del ACL.
 
 ## Fase 6 — Dashboard y tierlist
 
-- [ ] Cambiar el `name` de los stores en `persist` (resetear datos viejos de Jikan)
-- [ ] Probar flujo: marcar vistos → dashboard → tierlist
-- [ ] `statsEngine`: duración con `episodeLength × episodeCount` (eliminar el parser de strings)
-- [ ] Estudios: Kitsu casi no los trae → ocultar gráfica
-- [ ] `tierlist.store`: confirmar que el tipo del id coincide con lo que decidiste en Fase 2
+- [x] Resetear los stores persistidos: `version: 1` + `migrate` + `partialize` en `watched` y `tierlist`
+      (`browser.store` se mantiene: el formulario no cambió)
+- [x] `statsEngine`: duración como número (`duration_minutes`), calculada en el mapper; parser de strings eliminado
+- [x] Estudios: eliminados de toda la app (modelo, mapper, stats, card, gráfica y tabla)
+- [x] `tierlist.store`: el id es `number` y coincide con `Number(resource.id)` del mapper
+- [x] Probar flujo: marcar vistos → dashboard → tierlist
 
 ## Fase 7 — Limpieza
 
@@ -82,11 +79,11 @@
 
 ## Fase 8 — README
 
-- [ ] Cambiar Jikan → Kitsu en el stack
-- [ ] Sección "Migración de API": por qué, ACL, deuda técnica asumida a propósito
-- [ ] Limitaciones conocidas (estudios, orden por título)
-- [ ] Arreglar URL del `git clone` (`tu-usuario/animanager`)
-- [ ] Link al deploy
+- [x] Cambiar Jikan → Kitsu en el stack
+- [x] Sección "Migración de API": por qué, ACL, deuda técnica asumida a propósito
+- [x] Limitaciones conocidas (estudios, orden por título, duración, filtros de fecha)
+- [x] Arreglar URL del `git clone` (`tu-usuario/animanager`)
+- [x] Link al deploy
 
 ## Fase 9 — Entregables de la universidad
 
@@ -100,4 +97,20 @@
 
 ## 📝 Decisiones / notas
 
-## <!-- Anota aquí lo que decidas sobre la marcha: sirve para el README y para el commit final -->
+<!-- Anota aquí lo que decidas sobre la marcha: sirve para el README y para el commit final -->
+
+- **Contrato del ACL para búsquedas:** `KitsuSearchFilters` vive en `src/lib/kitsu/` y se escribe a mano,
+  sin importar tipos de `features/`. El servicio adapta `SearchPanelInput → KitsuSearchFilters`.
+- **Fechas → años:** Kitsu no filtra por fecha exacta. `start_date`/`end_date` se traducen a
+  `filter[seasonYear]=desde..hasta` (rangos abiertos como `2026..` verificados).
+- **Orden por título:** se usa `slug` (`canonicalTitle` da 500).
+- **Fase 5 aplazada:** el rediseño del formulario (temporadas y años) pasa a `docs/ideas-a-implementar.md`.
+- **Contenido +18:** no se filtra; ni en Jikan se lograba del todo.
+- **`clearRepeatedAnimes`:** ya no se usa (Kitsu no repite resultados con offset) → borrar en Fase 7.
+- **Reset de `localStorage`:** aunque `Anime` conserva la forma de Jikan, los ids ahora son de Kitsu
+  (p. ej. Frieren: 52991 en MAL, 46474 en Kitsu). Mezclar datos viejos daría duplicados y stats sesgadas.
+- **Duración:** `duration_minutes` = `totalLength`, o `episodeLength × episodeCount`. Si falta el conteo
+  (animes en emisión) se suma 0: mejor quedarse corto que inventar.
+- **Estudios eliminados** en vez de ocultados: Kitsu casi nunca los trae. La gráfica conserva el toggle
+  con una sola vista (`ChartView = "genres"`) por si se agregan otras.
+- **Tabla en tablet:** pestañas "Score" y "Type & Year", referenciadas por id de columna y no por índice.
