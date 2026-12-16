@@ -9,11 +9,25 @@ interface TiltCardProps {
   description?: string;
   image: string;
   altText: string;
+  // Qué parte de la imagen mostrar al recortarla ("X Y"). Ej: "center 20%" = parte de arriba
+  imagePosition?: string;
   cardHref?: string;
   layoutType?: "vertical" | "horizontal" | "mini";
   className?: string;
   children?: ReactNode;
 }
+
+type LayoutType = NonNullable<TiltCardProps["layoutType"]>;
+
+// Zona que ocupa la imagen. El resto de la card es el espacio del texto (fondo sólido)
+const IMAGE_AREA_BY_LAYOUT: Record<LayoutType, string> = {
+  // Hasta lg: imagen arriba y 11rem libres abajo para el texto.
+  // Desde lg: imagen en los 2/3 de la derecha y el tercio izquierdo para el texto
+  horizontal: "inset-x-0 top-0 bottom-44 lg:bottom-0 lg:left-1/3",
+  // Imagen arriba; 11rem (bottom-44) libres abajo para el texto
+  vertical: "inset-x-0 top-0 bottom-44",
+  mini: "inset-0",
+};
 
 export const TiltCard = ({
   title,
@@ -21,6 +35,7 @@ export const TiltCard = ({
   image,
   altText,
   cardHref,
+  imagePosition = "center",
   layoutType = "vertical",
   className,
   children,
@@ -77,33 +92,32 @@ export const TiltCard = ({
           transformStyle: "preserve-3d",
         }}
         className={cn(
-          "relative w-full h-full rounded-2xl overflow-hidden group cursor-pointer border-2 border-border/50 hover:border-primary/50 transition-colors shadow-2xl min-h-70",
+          "relative w-full h-full rounded-2xl overflow-hidden group cursor-pointer border-2 border-border/50 hover:border-primary/50 transition-colors shadow-2xl min-h-96 md:min-h-70 bg-background",
           layoutType === "horizontal" ? "flex flex-row" : "flex flex-col",
           layoutType === "mini" && "justify-center items-center text-center",
         )}
       >
-        {/* 2. CAPA FONDO (Empujada hacia atrás para mayor profundidad) */}
+        {/* 2. ZONA DE IMAGEN (empujada hacia atrás para dar profundidad).
+            overflow-hidden: el zoom del hover no se sale de su zona ni invade el texto */}
         <div
-          className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110 opacity-70"
-          style={{
-            backgroundImage: `url(${image})`,
-            transform: "translateZ(-20px)",
-          }}
-          role="img"
-          aria-label={altText}
-        />
+          className={cn(
+            "absolute z-0 overflow-hidden",
+            IMAGE_AREA_BY_LAYOUT[layoutType],
+          )}
+          style={{ transform: "translateZ(-20px)" }}
+        >
+          <div
+            className="absolute inset-0 bg-cover transition-transform duration-500 group-hover:scale-110"
+            style={{
+              backgroundImage: `url(${image})`,
+              backgroundPosition: imagePosition,
+            }}
+            role="img"
+            aria-label={altText}
+          />
+        </div>
 
-        {/* 3. CAPA OVERLAYS (Nivel 0) */}
-        <div
-          className="absolute inset-0 z-1 bg-background/50 dark:bg-background/60 group-hover:bg-background/30 dark:group-hover:bg-background/40 transition-colors duration-300"
-          style={{ transform: "translateZ(0px)" }}
-        />
-        <div
-          className="absolute inset-0 z-1 bg-linear-to-t dark:from-background/95 dark:via-background/50 to-transparent"
-          style={{ transform: "translateZ(0px)" }}
-        />
-
-        {/* 4. CAPA DECORATIVA: Corner Brackets y Glow Line inspirados en Atropos (Nivel 1) */}
+        {/* 3. CAPA DECORATIVA: Corner Brackets y Glow Line inspirados en Atropos (Nivel 1) */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{ transform: "translateZ(30px)" }}
@@ -118,29 +132,29 @@ export const TiltCard = ({
           <div className="absolute right-0 bottom-0 left-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
 
-        {/* 5. CAPA CONTENIDO: Texto y Botones (Nivel 2 - ¡Flotando!) */}
+        {/* 4. CAPA CONTENIDO: Texto y Botones (Nivel 2 - ¡Flotando!).
+            En la horizontal (desde lg) ocupa exactamente el tercio izquierdo */}
         <div
           className={cn(
-            "relative z-20 p-8 h-full flex flex-col w-full",
-            layoutType === "horizontal"
-              ? "justify-center w-1/2"
-              : "justify-end",
+            "relative z-20 p-8 h-full w-full flex flex-col justify-end",
+            layoutType === "horizontal" && "lg:w-1/3 lg:justify-center",
             layoutType === "mini" && "p-4",
           )}
           style={{ transform: "translateZ(50px)" }}
         >
-          {title && (
-            <h3 className="text-2xl md:text-3xl font-extrabold mb-2 tracking-tight drop-shadow-xl">
-              {title}
-            </h3>
-          )}
-          {description && (
-            <p className="dark:text-muted-foreground text-sm mb-5 font-medium drop-shadow-sm">
-              {description}
-            </p>
-          )}
-
-          {children}
+          <div className="max-w-xs">
+            {title && (
+              <h3 className="text-2xl md:text-3xl font-extrabold mb-2 tracking-tight">
+                {title}
+              </h3>
+            )}
+            {description && (
+              <p className="text-muted-foreground text-sm mb-5 font-medium">
+                {description}
+              </p>
+            )}
+            {children}
+          </div>
         </div>
       </motion.div>
     </Link>

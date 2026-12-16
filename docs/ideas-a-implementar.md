@@ -32,7 +32,7 @@ fecha exacta: en `fix/api-missed` las fechas ya se convierten a años dentro del
 - `filter[season]=summer,fall&filter[seasonYear]=2023..2024` funciona
 - `filter[seasonYear]=2026` solo trae animes de ese año
 - Rangos abiertos funcionan: `2026..` trae 2026 en adelante
-- Ojo: `seasonYear` es el año de la *temporada*; un anime que estrena a finales de diciembre puede
+- Ojo: `seasonYear` es el año de la _temporada_; un anime que estrena a finales de diciembre puede
   pertenecer a la temporada winter del año siguiente
 
 ---
@@ -51,6 +51,5 @@ fecha exacta: en `fix/api-missed` las fechas ya se convierten a años dentro del
 
 <!-- Anota aquí lo que se te ocurra mientras trabajas en otras cosas -->
 
-- **Gráfica del dashboard: nuevas vistas.** El toggle de `BarChartInteractive` quedó con una sola vista
-  (`"genres"`). Candidata: distribución por **Types** (TV, Movie, OVA…), dato que Kitsu sí trae.
-  Si no se agrega ninguna vista, considerar quitar el toggle.
+- **Gráfica del dashboard: nuevas vistas.** El toggle de `BarChartInteractive` quedó con una sola vista (`"genres"`). Candidata: distribución por **Types** (TV, Movie, OVA…), dato que Kitsu sí trae. Si no se agrega ninguna vista, considerar quitar el toggle.
+- **TiltCard: layout en flujo (flex) en vez de `absolute`.** Hoy la imagen es `absolute` y el espacio del texto se reserva a mano (`bottom-44`, `lg:left-1/3`). Con `flex-1` en la imagen, el texto tomaría su altura natural y desaparecería `IMAGE_AREA_BY_LAYOUT`. De paso, usar `CardTitle` y `CardDescription` de shadcn para unificar la tipografía. Verificar que el efecto 3D (`translateZ`) siga funcionando con elementos en flujo.

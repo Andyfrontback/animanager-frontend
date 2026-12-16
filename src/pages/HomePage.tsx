@@ -103,7 +103,7 @@ export const HomePage = () => {
           <BentoGrid>
             <article className="md:col-span-2 md:row-span-1">
               <TiltCard
-                title="Advanced Watchlist"
+                title="Watchlist"
                 description="Powerful filters synced with URL for seamless searching."
                 image={kaguyaImg}
                 altText="Dark close-up of Kaguya Shinomiya from 'Kaguya-sama: Love Is War' looking down with a serious, calculating expression."
@@ -120,6 +120,7 @@ export const HomePage = () => {
                 altText="Honami Ichinose from Classroom of the Elite in her school uniform at sunset."
                 layoutType="vertical"
                 cardHref="/feature/dashboard"
+                imagePosition="center 10%"
               />
             </article>
 
@@ -131,6 +132,7 @@ export const HomePage = () => {
                 altText="Close-up of Alya from 'Alya Sometimes Hides Her Feelings in Russian' in her school uniform, looking thoughtfully at the camera."
                 layoutType="vertical"
                 cardHref="/feature/anime/tierlist"
+                imagePosition="center 10%"
               />
             </article>
 
