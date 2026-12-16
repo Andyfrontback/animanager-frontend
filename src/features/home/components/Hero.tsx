@@ -39,11 +39,11 @@ export const Hero = ({ children }: HeroInput) => {
   }
 
   return (
-    <section className="relative w-full h-[70vh] lg:h-[85vh] overflow-hidden bg-background">
-      {/* 1. Fondo Inclinado con Imágenes */}
-      <div className="absolute inset-0 z-0 h-full">
-        <div className="absolute -top-[10%] md:-top-[5%] lg:-top-[40%] -left-[5%] md:-left-[5%] lg:left-[0%] w-[110%] h-[110%] rotate-8 scale-110 lg:scale-90 opacity-30 md:opacity-40">
-          {/* Cambiamos el Grid por un Flex contenedor de columnas */}
+    <section className="relative w-full h-[70vh] lg:h-[85vh] overflow-hidden">
+      {/* 1. Fondo: isla oscura, sin importar el tema del usuario */}
+      <div className="dark absolute inset-0 z-0 bg-background">
+        {/* Grilla inclinada (SIN opacity: los pósters con su color real) */}
+        <div className="absolute -top-[10%] md:-top-[5%] lg:-top-[40%] -left-[5%] md:-left-[5%] lg:left-[0%] w-[110%] h-[110%] rotate-8 scale-110 lg:scale-90">
           <div className="flex justify-center gap-2 md:gap-4 p-4 w-full h-full">
             {isLoading
               ? // Skeleton en columnas
@@ -89,28 +89,32 @@ export const Hero = ({ children }: HeroInput) => {
                 ))}
           </div>
         </div>
+
+        {/* Velo oscuro general: sombra, no niebla. Más fuerte en móvil, donde el texto ocupa todo el ancho */}
+        <div className="absolute inset-0 bg-background/60 md:bg-background/40" />
+
+        {/* Capa lateral: sólida detrás del texto, se abre hacia la derecha */}
+        <div className="absolute inset-0 bg-linear-to-r from-background from-10% via-background/80 via-40% to-transparent to-75%" />
+
+        {/* Glow morado */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
       </div>
 
-      {/* 2. Overlays de Degradado (Cruciales para el diseño) */}
-      {/* Degradado de abajo hacia arriba para mezclar con el resto de la página */}
-      <div className="absolute inset-0 z-1 bg-linear-to-t from-background via-background/20 dark:via-background/50 to-transparent" />
-      {/* Degradado lateral para que el texto sea legible */}
-      <div className="absolute inset-0 z-1 bg-linear-to-r from-background via-background/10 dark:via-background/30 to-transparent" />
+      {/* 2. Fundido inferior: largo en tema oscuro (negro → negro, invisible);
+    corto en tema claro (negro → blanco), para que no pase detrás del contenido */}
+      <div className="absolute inset-x-0 bottom-0 z-1 h-4 bg-linear-to-t from-background to-transparent dark:h-40" />
 
-      {/* 3. Contenido Principal */}
-      <div className="container relative z-10 flex h-full flex-col justify-center px-6 md:px-12">
+      {/* 3. Contenido: también en oscuro para que el texto y los botones combinen */}
+      <div className="dark container relative z-10 flex h-full flex-col justify-center px-6 md:px-12 text-foreground">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl "
+          className="max-w-2xl"
         >
           {children}
         </motion.div>
       </div>
-
-      {/* Decoración: Un "Glow" morado sutil en la esquina */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px] z-0" />
     </section>
   );
 };
