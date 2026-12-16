@@ -4,7 +4,7 @@ Aplicación web para descubrir anime, llevar el registro de lo que has visto, an
 
 **[Ver demo en producción →](https://animanager.edinsonandresarizamendoza.workers.dev/)**
 
-![Home](public/image.png)
+![Home](docs/screenshots/home.png)
 
 ---
 
@@ -22,7 +22,7 @@ Aplicación web para descubrir anime, llevar el registro de lo que has visto, an
 - **Persistencia de la última búsqueda:** al salir y volver a la sección, se recupera lo que estabas viendo.
 - **Paginación** del lado del servidor y caché de resultados con TanStack Query.
 
-![Explorador de anime](public/image-1.png)
+![Explorador de anime](docs/screenshots/anime-list.png)
 
 ### Dashboard
 
@@ -30,14 +30,14 @@ Aplicación web para descubrir anime, llevar el registro de lo que has visto, an
 - **Gráfica interactiva** del top 10 de géneros con Recharts.
 - **Tabla de datos** con ordenamiento, filtrado por múltiples columnas y borrado de registros.
 
-![Dashboard](public/image-2.png)
+![Dashboard](docs/screenshots/dashboard.png)
 
 ### Tierlist
 
 - **Ranking S / A / B / C / D** con drag & drop (@dnd-kit).
 - Los animes que marcas como vistos quedan disponibles al instante para clasificarlos.
 
-![Tierlist](public/image-3.png)
+![Tierlist](docs/screenshots/tierlist.png)
 
 ### Diseño responsive
 
@@ -47,22 +47,22 @@ La interfaz no solo se reacomoda: cambia la forma de presentar la información s
 - **Filtros:** se abren en un modal en escritorio y en un drawer inferior en móvil.
 - **Navegación:** sidebar colapsable, breadcrumbs y un panel lateral (sheet) con acceso rápido a tu lista de vistos.
 
-![Sidebar y panel lateral](public/image-4.png)
+![Sidebar y panel lateral](docs/screenshots/sidebar.png)
 
 ---
 
 ## Stack
 
-| Categoría      | Tecnologías                                                |
-| :------------- | :--------------------------------------------------------- |
-| **Core**       | React 19, TypeScript, Vite, Bun                            |
-| **Estado**     | TanStack Query v5 (estado del servidor), Zustand (cliente) |
-| **Datos**      | `fetch` nativo + [Kitsu API](https://kitsu.docs.apiary.io/) |
-| **Formularios**| React Hook Form + Zod                                      |
-| **Routing**    | React Router 7                                             |
-| **UI**         | Tailwind CSS v4, shadcn/ui, Radix UI, Lucide, Motion       |
-| **Gráficas**   | Recharts, TanStack Table                                   |
-| **Deploy**     | Cloudflare Workers                                         |
+| Categoría       | Tecnologías                                                 |
+| :-------------- | :---------------------------------------------------------- |
+| **Core**        | React 19, TypeScript, Vite, Bun                             |
+| **Estado**      | TanStack Query v5 (estado del servidor), Zustand (cliente)  |
+| **Datos**       | `fetch` nativo + [Kitsu API](https://kitsu.docs.apiary.io/) |
+| **Formularios** | React Hook Form + Zod                                       |
+| **Routing**     | React Router 7                                              |
+| **UI**          | Tailwind CSS v4, shadcn/ui, Radix UI, Lucide, Motion        |
+| **Gráficas**    | Recharts, TanStack Table                                    |
+| **Deploy**      | Cloudflare Workers                                          |
 
 ---
 
@@ -90,13 +90,30 @@ src/
 
 ### Flujo de una búsqueda
 
-```text
-Formulario ──▶ URL (query params) ──▶ Zod valida ──▶ TanStack Query
-                                                         │
-                     Anime[] (modelo del dominio) ◀── servicio ◀── Kitsu API
+```mermaid
+flowchart TD
+    form["🧾 Formulario de filtros"] -->|"escribe los query params"| url(["🔗 URL<br/>?q=frieren&page=2"])
+    store[("💾 Zustand<br/>última búsqueda")] -.->|"restaura si la URL llega vacía"| url
+    url --> zod{"Zod valida<br/>los params"}
+    zod -->|"inválidos"| invalid["⚠️ Mensaje de error<br/>+ botón Reset"]
+    zod -->|"válidos"| query["⚡ TanStack Query<br/>queryKey = filtros"]
+    query -->|"ya está en caché"| list["🎴 Listado + paginación"]
+    query -->|"no está en caché"| service
+
+    subgraph acl ["Servicio + capa anticorrupción · src/lib/kitsu"]
+        service["searchAnimesService<br/>filtros del dominio → KitsuSearchFilters"]
+        service --> params["toKitsuParams<br/>→ query params JSON:API"]
+        params --> http["httpGet · fetch"]
+        http -->|"GET /anime"| kitsu[("☁️ Kitsu API")]
+        kitsu --> mapper["toAnimeList · toPagination<br/>JSON:API → Anime[]"]
+    end
+
+    mapper --> list
 ```
 
-El formulario no dispara peticiones: solo escribe en la URL. El listado lee la URL, la valida con Zod y se la pasa a TanStack Query como parte de la `queryKey`, de modo que cada combinación de filtros tiene su propia entrada en caché.
+- **El formulario no dispara peticiones:** solo escribe en la URL. Así una búsqueda se puede compartir, recargar o recorrer con el historial del navegador.
+- **La URL es la fuente de verdad:** el listado la lee, la valida con Zod y la usa como `queryKey`, de modo que cada combinación de filtros tiene su propia entrada en caché. Volver a una búsqueda ya hecha no repite la petición.
+- **Kitsu queda aislado en el ACL:** la UI solo conoce el modelo `Anime`. Los tipos y formatos de Kitsu (JSON:API) se traducen en `src/lib/kitsu/`, en los dos sentidos.
 
 ---
 
@@ -136,9 +153,9 @@ VITE_API_URL=https://kitsu.io/api/edge
 
 ### Scripts
 
-| Comando         | Descripción                              |
-| :-------------- | :--------------------------------------- |
-| `bun dev`       | Servidor de desarrollo                   |
-| `bun run build` | Type-check y build de producción         |
-| `bun run lint`  | ESLint                                   |
+| Comando           | Descripción                             |
+| :---------------- | :-------------------------------------- |
+| `bun dev`         | Servidor de desarrollo                  |
+| `bun run build`   | Type-check y build de producción        |
+| `bun run lint`    | ESLint                                  |
 | `bun run preview` | Sirve localmente el build de producción |

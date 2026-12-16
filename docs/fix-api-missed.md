@@ -85,15 +85,10 @@
 - [x] Arreglar URL del `git clone` (`tu-usuario/animanager`)
 - [x] Link al deploy
 
-## Fase 9 — Entregables de la universidad
+## Fase 9 — Entregables
 
-- [ ] Correo al profe confirmando por escrito el permiso de usar React
-- [ ] Capturas: Home, listado, paginación, filtros, dashboard, tierlist
+- [x] Capturas: Home, listado, paginación, filtros, dashboard, tierlist
 - [ ] Video corto mostrando el funcionamiento
-- [ ] Llenar el `.docx` (referencias a archivos del zip + link al deploy)
-- [ ] Exportar a `.pdf`
-- [ ] Zip del proyecto (¡sin `node_modules`!)
-- [ ] Enviar a jameza@unal.edu.co · asunto `PA3-4: AniManager`
 
 ## 📝 Decisiones / notas
 
