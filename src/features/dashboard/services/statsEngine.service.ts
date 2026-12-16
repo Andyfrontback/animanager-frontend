@@ -4,7 +4,6 @@ import type { Anime } from "@/models/anime.model";
 export interface AnimeStats {
   totalMinutes: number;
   genreFrequency: Record<string, number>;
-  studioFrequency: Record<string, number>;
   averageScore: number;
 }
 
@@ -17,7 +16,6 @@ export const calculateAnimeStats = (animeList: Anime[]): AnimeStats => {
     return {
       totalMinutes: 0,
       genreFrequency: {},
-      studioFrequency: {},
       averageScore: 0,
     };
   }
@@ -26,7 +24,6 @@ export const calculateAnimeStats = (animeList: Anime[]): AnimeStats => {
   const initialState = {
     totalMinutes: 0,
     genreFrequency: {} as Record<string, number>,
-    studioFrequency: {} as Record<string, number>,
     totalScore: 0,
     scoredCount: 0, // Necesario para no afectar el promedio con animes sin score (score: 0 o null)
   };
@@ -43,15 +40,7 @@ export const calculateAnimeStats = (animeList: Anime[]): AnimeStats => {
       }
     }
 
-    // 3. Frecuencia de Estudios
-    if (anime.studios) {
-      for (const studio of anime.studios) {
-        acc.studioFrequency[studio.name] =
-          (acc.studioFrequency[studio.name] || 0) + 1;
-      }
-    }
-
-    // 4. Sumatoria de Scores
+    // 3. Sumatoria de Scores
     if (anime.score && anime.score > 0) {
       acc.totalScore += anime.score;
       acc.scoredCount += 1;
@@ -69,7 +58,6 @@ export const calculateAnimeStats = (animeList: Anime[]): AnimeStats => {
   return {
     totalMinutes: rawStats.totalMinutes,
     genreFrequency: rawStats.genreFrequency,
-    studioFrequency: rawStats.studioFrequency,
     averageScore,
   };
 };

@@ -119,27 +119,6 @@ export const columns: ColumnDef<Anime>[] = [
     },
   },
   {
-    id: "dynamic_studio",
-    accessorFn: (row) => row.studios?.[0]?.name || "N/A",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          className="-ml-4"
-        >
-          Studio
-          <ArrowUpDown className="ml-2 h-4 w-4" />
-        </Button>
-      );
-    },
-    cell: ({ row }) => (
-      <span className="truncate max-w-12 block">
-        {row.getValue("dynamic_studio")}
-      </span>
-    ),
-  },
-  {
     id: "dynamic_type",
     accessorKey: "type",
     header: ({ column }) => {

@@ -40,12 +40,7 @@ interface DataTableProps<TData, TValue> {
 }
 
 // Lista de los IDs de las columnas dinámicas que definimos en columns.tsx
-const DYNAMIC_COLUMNS = [
-  "dynamic_score",
-  "dynamic_studio",
-  "dynamic_type",
-  "dynamic_year",
-];
+const DYNAMIC_COLUMNS = ["dynamic_score", "dynamic_type", "dynamic_year"];
 
 export function DataTable<TData, TValue>({
   columns,
@@ -59,10 +54,7 @@ export function DataTable<TData, TValue>({
 
   // Estado para las vistas mobile/tablet
   const [activeMobileCol, setActiveMobileCol] = useState(DYNAMIC_COLUMNS[0]); // Por defecto Score
-  const [activeTabletCols, setActiveTabletCols] = useState([
-    DYNAMIC_COLUMNS[0],
-    DYNAMIC_COLUMNS[1],
-  ]); // Score y Studio
+  const [activeTabletCols, setActiveTabletCols] = useState(["dynamic_score"]); // Por defecto Score
 
   // Estado que le pasamos a TanStack
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -156,28 +148,21 @@ export function DataTable<TData, TValue>({
             >
               <TabsList className="w-full justify-start">
                 <TabsTrigger value="dynamic_score">Score</TabsTrigger>
-                <TabsTrigger value="dynamic_studio">Studio</TabsTrigger>
                 <TabsTrigger value="dynamic_type">Type</TabsTrigger>
                 <TabsTrigger value="dynamic_year">Year</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
 
-          {/* Selector Tablet (2 Columnas - Interfaz simplificada con Tabs para elegir pares) */}
+          {/* Selector Tablet (1 Columna - Interfaz simplificada con Tabs para elegir pares) */}
           <div className="hidden md:flex lg:hidden ml-auto">
             <Tabs
               value={activeTabletCols.join(",")}
               onValueChange={(val) => setActiveTabletCols(val.split(","))}
             >
               <TabsList>
-                <TabsTrigger
-                  value={`${DYNAMIC_COLUMNS[0]},${DYNAMIC_COLUMNS[1]}`}
-                >
-                  Score & Studio
-                </TabsTrigger>
-                <TabsTrigger
-                  value={`${DYNAMIC_COLUMNS[2]},${DYNAMIC_COLUMNS[3]}`}
-                >
+                <TabsTrigger value="dynamic_score">Score</TabsTrigger>
+                <TabsTrigger value="dynamic_type,dynamic_year">
                   Type & Year
                 </TabsTrigger>
               </TabsList>

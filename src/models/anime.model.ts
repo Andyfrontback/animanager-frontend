@@ -30,7 +30,4 @@ export interface Anime {
   genres: {
     name: string;
   }[];
-  studios: {
-    name: string;
-  }[];
 }

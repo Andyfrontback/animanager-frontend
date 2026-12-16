@@ -26,10 +26,9 @@ export function DashboardPage() {
   const { stats, isLoading, error } = useAnimeStats("sync");
 
   const topItems = useMemo(() => {
-    if (!stats) return { topGenre: "N/A", favoriteStudio: "N/A" };
+    if (!stats) return { topGenre: "N/A" };
     return {
       topGenre: getTopItem(stats.genreFrequency),
-      favoriteStudio: getTopItem(stats.studioFrequency),
     };
   }, [stats]);
 
@@ -77,8 +76,8 @@ export function DashboardPage() {
               aria-label="Loading statistics"
               className="space-y-6"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                {[1, 2, 3, 4].map((i) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[1, 2, 3].map((i) => (
                   <Skeleton key={i} className="h-32 w-full rounded-xl" />
                 ))}
               </div>
@@ -95,7 +94,6 @@ export function DashboardPage() {
                   totalMinutes={stats.totalMinutes}
                   avgScore={stats.averageScore}
                   topGenre={topItems.topGenre}
-                  favoriteStudio={topItems.favoriteStudio}
                 />
               </section>
 
@@ -109,13 +107,12 @@ export function DashboardPage() {
                     id="charts-heading"
                     className="text-lg font-bold uppercase tracking-tight"
                   >
-                    Genre and Studio Distribution
+                    Genre Distribution
                   </h2>
                 </div>
                 <div>
                   <InteractiveStatsChart
                     genreFrequency={stats.genreFrequency}
-                    studioFrequency={stats.studioFrequency}
                   />
                 </div>
               </section>

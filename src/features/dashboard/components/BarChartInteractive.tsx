@@ -18,10 +18,9 @@ import {
 
 interface InteractiveStatsChartProps {
   genreFrequency: Record<string, number>;
-  studioFrequency: Record<string, number>;
 }
 
-type ChartView = "genres" | "studios";
+type ChartView = "genres";
 
 const chartConfig = {
   count: {
@@ -32,7 +31,6 @@ const chartConfig = {
 
 export function InteractiveStatsChart({
   genreFrequency,
-  studioFrequency,
 }: InteractiveStatsChartProps) {
   const [activeView, setActiveView] = useState<ChartView>("genres");
   const [showXAxisLabels, setShowXAxisLabels] = useState(true);
@@ -52,12 +50,12 @@ export function InteractiveStatsChart({
 
   // Tomamos el top 10 de la data para no sobrecargar de información
   const chartData = useMemo(() => {
-    const rawData = activeView === "genres" ? genreFrequency : studioFrequency;
+    const rawData = genreFrequency;
     return Object.entries(rawData)
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 10);
-  }, [genreFrequency, studioFrequency, activeView]);
+  }, [genreFrequency]);
 
   return (
     <Card className="py-0">
@@ -67,16 +65,16 @@ export function InteractiveStatsChart({
           <CardDescription>Top 10 Watched List Distribution</CardDescription>
         </div>
         <div className="flex">
-          {(["genres", "studios"] as ChartView[]).map((view) => (
+          {(["genres"] as ChartView[]).map((view) => (
             <button
               key={view}
               data-active={activeView === view}
               className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l data-[active=true]:bg-muted/50 sm:border-t-0 sm:border-l sm:px-8 sm:py-6 cursor-pointer hover:bg-muted/30 transition-colors"
               onClick={() => setActiveView(view)}
-              aria-label={`Ver estadísticas de ${view === "genres" ? "Géneros" : "Estudios"}`}
+              aria-label={`Ver estadísticas de ${"Géneros"}`}
             >
               <span className="text-xs text-muted-foreground uppercase tracking-wider">
-                {view === "genres" ? "Genres" : "Studios"}
+                {"Genres"}
               </span>
               {/* <span className="text-lg leading-none font-bold sm:text-2xl capitalize">
                 {activeView === view ? "Currently viewing" : "Switch view"}

@@ -1,4 +1,4 @@
-import { Clock, Star, Trophy, Clapperboard } from "lucide-react";
+import { Clock, Star, Trophy } from "lucide-react";
 import {
   Card,
   CardDescription,
@@ -11,19 +11,17 @@ interface AnimeStatsCardsProps {
   totalMinutes: number;
   topGenre: string;
   avgScore: number;
-  favoriteStudio: string;
 }
 
 export function AnimeStatsCards({
   totalMinutes,
   topGenre,
   avgScore,
-  favoriteStudio,
 }: AnimeStatsCardsProps) {
   const totalHours = (totalMinutes / 60).toFixed(1);
 
   return (
-    <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-xs sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-xs md:grid-cols-3">
       {/* Total Hours */}
       <Card className="@container/card">
         <CardHeader className="pb-2">
@@ -71,22 +69,6 @@ export function AnimeStatsCards({
         </CardHeader>
         <CardFooter className="text-sm text-muted-foreground pt-4 border-t mt-4">
           Average rating across all anime
-        </CardFooter>
-      </Card>
-
-      {/* Favorite Studio */}
-      <Card className="@container/card">
-        <CardHeader className="pb-2">
-          <CardDescription>Favorite Studio</CardDescription>
-          <CardTitle className="text-2xl font-semibold truncate">
-            {favoriteStudio}
-          </CardTitle>
-          <div className="absolute top-4 right-4 text-muted-foreground">
-            <Clapperboard className="size-5" />
-          </div>
-        </CardHeader>
-        <CardFooter className="text-sm text-muted-foreground pt-4 border-t mt-4">
-          Studio with the most titles watched
         </CardFooter>
       </Card>
     </div>

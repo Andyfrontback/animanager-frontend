@@ -81,7 +81,6 @@ export const toAnime = (
       attributes.episodeCount,
     ),
     genres,
-    studios: [], // Kitsu casi no trae estudios (limitación conocida)
   };
 };
 
