@@ -27,9 +27,14 @@ export const AnimeList = () => {
   // 3. Protegemos el hook: Si la URL es inválida, le pasamos los defaults para que TanStack Query no intente hacer una petición con datos rotos.
   const queryData = parsedParams.success ? parsedParams.data : DEFAULT_VALUES;
 
-  // 4. Ejecutamos nuestra query con el custom hook
+  // 4. Ejecutamos nuestra query con el custom hook.
+  // Si la URL está vacía, AnimeListPage está restaurando los filtros: esperamos para no pedir con defaults
+  const isRestoringFilters = searchParams.toString() === "";
+
   const { isPending, isError, data, error, refetch, isFetching } =
-    useAnimeListSearchQuery(queryData as SearchPanelInput);
+    useAnimeListSearchQuery(queryData as SearchPanelInput, {
+      enabled: !isRestoringFilters,
+    });
 
   // 5. Interceptamos el error de Zod antes de renderizar la lista
   if (!parsedParams.success) {

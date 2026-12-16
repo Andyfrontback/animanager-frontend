@@ -17,7 +17,9 @@ export const AnimeListPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { lastSearchParams, setLastSearchParams } = useBrowserStore();
 
-  // EFECTO 1: Inicialización Inteligente (Solo al montar)
+  // EFECTO 1: Si la URL queda sin filtros, se restauran.
+  // Ocurre al entrar a la página y también al hacer clic en "List" estando ya en el listado
+  // (ahí la página no se vuelve a montar: solo cambia la URL).
   useEffect(() => {
     // Si la URL ya trae algo (ej: vienes de un link externo), respetamos la URL.
     if (searchParams.toString() !== "") return;
@@ -35,8 +37,7 @@ export const AnimeListPage = () => {
 
       setSearchParams(defaultParams, { replace: true });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Solo al montar
+  }, [searchParams, lastSearchParams, setSearchParams]);
 
   // EFECTO 2: Sincronización URL -> Store
   // Este efecto corre cada vez que searchParams cambia, manteniendo el Store al día.
