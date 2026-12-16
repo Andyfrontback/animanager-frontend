@@ -47,14 +47,13 @@
 
 ## Fase 4 — Listado + paginación (núcleo de la rúbrica)
 
-- [ ] Mapper de salida `toKitsuParams(filtros) → QueryParams`
-  - [ ] `q` → `filter[text]`
-  - [ ] `order_by` + `sort` → `sort=-averageRating`, `startDate`, `endDate`
-  - [ ] Orden por título: decidir (`slug` o quitarlo; `canonicalTitle` da 500)
-  - [ ] `page`/`limit` → `page[offset]`/`page[limit]` (máx 20)
-  - [ ] Quitar `genres_exclude=12`
-- [ ] `anime.service.ts` usando `httpGet` + ambos mappers
-- [ ] Verificar paginación: primera página, última página, saltos
+- [x] Mapper de salida `toKitsuParams(filtros) → QueryParams`
+  - [x] `q` → `filter[text]`
+  - [x] `order_by` + `sort` → `sort=-averageRating`, `startDate`, `endDate`
+  - [x] Orden por título: decidir (`slug` o quitarlo; `canonicalTitle` da 500)
+  - [x] `page`/`limit` → `page[offset]`/`page[limit]` (máx 20)
+- [x] `anime.service.ts` usando `httpGet` + ambos mappers
+- [] Verificar paginación: primera página, última página, saltos
 
 ## Fase 5 — Formulario de búsqueda
 

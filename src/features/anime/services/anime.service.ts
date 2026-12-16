@@ -1,36 +1,58 @@
-import { api } from "@/lib/axios";
 import type { Anime, JikanResponse } from "@/models";
 import type { SearchPanelInput } from "../schemas/anime.schema";
-import { clearRepeatedAnimes } from "@/utils/clearRepeatedAnimes.util";
+import {
+  toAnimeList,
+  toKitsuParams,
+  toPagination,
+  type KitsuAnimeResponse,
+  type KitsuSearchFilters,
+} from "@/lib/kitsu";
+import { httpGet } from "@/lib/http";
 
 interface SearchAnimesServiceInput extends SearchPanelInput {
   signal: AbortSignal;
 }
 
-const searchAnimesService = async ({
-  start_date,
-  page,
-  limit,
-  order_by,
-  sort,
-  end_date,
-  q,
-  signal,
-}: SearchAnimesServiceInput): Promise<JikanResponse<Anime[]>> => {
-  const response = await api.get<Anime[]>(
-    `/anime?order_by=${order_by}&sort=${sort}&start_date=${start_date}&page=${page}&limit=${limit}${end_date ? `&end_date=${end_date}` : ""}${q ? `&q=${q}` : ""}&genres_exclude=12`,
-    { signal },
-  );
+export const searchAnimesService = async (
+  searchParams: SearchAnimesServiceInput,
+): Promise<JikanResponse<Anime[]>> => {
+  // Mapeamos la info a nuestro dominio
+  const kitsuSearchParams = toKitsuFilters(searchParams);
 
-  const animes = response.data;
+  // Esa información la convertimos a query params de kitsu
+  const kitsuQueryParams = toKitsuParams(kitsuSearchParams);
 
-  // Limpiamos los duplicados para que el cache de Tanstack Query funcione correctamente (La api pública lamentablemente arroja animes duplicados en ocasiones)
-  const uniqueAnimes = clearRepeatedAnimes(animes);
+  // Definimos la URL de kitsu
+  const path = "/anime";
 
+  // Realizamos la petición
+  const kitsuAnimeResponse = await httpGet<KitsuAnimeResponse>(path, {
+    params: kitsuQueryParams,
+    signal: searchParams.signal,
+  });
+
+  // retornamos la información pero como la pide Jikan
   return {
-    ...response,
-    data: uniqueAnimes,
+    data: toAnimeList(kitsuAnimeResponse),
+    pagination: toPagination(
+      kitsuAnimeResponse,
+      kitsuSearchParams.page,
+      kitsuSearchParams.limit,
+    ),
   };
 };
 
-export { searchAnimesService };
+// Helpers
+// Dominio (strings de la URL) -> contrato del ACL (números y años)
+const toKitsuFilters = (input: SearchPanelInput): KitsuSearchFilters => ({
+  q: input.q,
+  orderBy: input.order_by,
+  sort: input.sort,
+  page: Number(input.page),
+  limit: Number(input.limit),
+  startYear: toYear(input.start_date),
+  endYear: toYear(input.end_date),
+});
+
+const toYear = (fecha: string | undefined): number | undefined =>
+  fecha ? Number(fecha.slice(0, 4)) : undefined;
